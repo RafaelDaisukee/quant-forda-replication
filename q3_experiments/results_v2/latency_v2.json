@@ -1,0 +1,228 @@
+{
+  "batch": {
+    "FordA": {
+      "Welch48_n128": {
+        "dataset": "FordA",
+        "n_samples": 1320,
+        "batch_total_s": 0.08444303334302579,
+        "batch_total_std_s": 0.005129028049992214,
+        "per_sample_ms": 0.06397199495683772,
+        "throughput_sps": 15631.840161850601
+      },
+      "Welch48_n256": {
+        "dataset": "FordA",
+        "n_samples": 1320,
+        "batch_total_s": 0.08092396665597335,
+        "batch_total_std_s": 0.000715412983880484,
+        "per_sample_ms": 0.061306035345434357,
+        "throughput_sps": 16311.607729408865
+      },
+      "QUANT_4469D": {
+        "dataset": "FordA",
+        "n_samples": 1320,
+        "batch_total_s": 0.7783696000115015,
+        "batch_total_std_s": 0.02201550246218364,
+        "per_sample_ms": 0.5896739394026527,
+        "throughput_sps": 1695.8524587554489
+      },
+      "Catch22_22D": {
+        "dataset": "FordA",
+        "n_samples": 1320,
+        "batch_total_s": 1.1367026333658334,
+        "batch_total_std_s": 0.010113896089529237,
+        "per_sample_ms": 0.8611383586104798,
+        "throughput_sps": 1161.2535778961062
+      }
+    },
+    "FordB": {
+      "Welch48_n128": {
+        "dataset": "FordB",
+        "n_samples": 810,
+        "batch_total_s": 0.03136246666933099,
+        "batch_total_std_s": 0.002569217429209162,
+        "per_sample_ms": 0.03871909465349505,
+        "throughput_sps": 25827.050166053745
+      },
+      "Welch48_n256": {
+        "dataset": "FordB",
+        "n_samples": 810,
+        "batch_total_s": 0.03359203333578383,
+        "batch_total_std_s": 0.0005497200845543978,
+        "per_sample_ms": 0.041471646093560285,
+        "throughput_sps": 24112.860091060622
+      },
+      "QUANT_4469D": {
+        "dataset": "FordB",
+        "n_samples": 810,
+        "batch_total_s": 0.5288302333210595,
+        "batch_total_std_s": 0.004473811682789244,
+        "per_sample_ms": 0.6528768312605673,
+        "throughput_sps": 1531.6824738124205
+      },
+      "Catch22_22D": {
+        "dataset": "FordB",
+        "n_samples": 810,
+        "batch_total_s": 0.6934834333369508,
+        "batch_total_std_s": 0.0024572280378825457,
+        "per_sample_ms": 0.8561523868357418,
+        "throughput_sps": 1168.0163664507265
+      }
+    },
+    "CWRU10": {
+      "Welch48_n128": {
+        "dataset": "CWRU10",
+        "n_samples": 1000,
+        "batch_total_s": 0.03698129998520017,
+        "batch_total_std_s": 0.0014754860628815936,
+        "per_sample_ms": 0.03698129998520017,
+        "throughput_sps": 27040.69355052953
+      },
+      "Welch48_n256": {
+        "dataset": "CWRU10",
+        "n_samples": 1000,
+        "batch_total_s": 0.04004110002036517,
+        "batch_total_std_s": 0.0026950371361856647,
+        "per_sample_ms": 0.04004110002036517,
+        "throughput_sps": 24974.338854112233
+      },
+      "QUANT_4469D": {
+        "dataset": "CWRU10",
+        "n_samples": 1000,
+        "batch_total_s": 0.6903477999924993,
+        "batch_total_std_s": 0.0030929502286528216,
+        "per_sample_ms": 0.6903477999924993,
+        "throughput_sps": 1448.5452115743183
+      },
+      "Catch22_22D": {
+        "dataset": "CWRU10",
+        "n_samples": 1000,
+        "batch_total_s": 0.9261336000248169,
+        "batch_total_std_s": 0.008550376475624524,
+        "per_sample_ms": 0.9261336000248169,
+        "throughput_sps": 1079.7578232483993
+      }
+    }
+  },
+  "streaming": [
+    {
+      "dataset": "FordA",
+      "method": "Welch48_Tuned_ET",
+      "n_stream": 200,
+      "extract_ms_mean": 2.478773500479292,
+      "extract_ms_p95": 3.3118000370450305,
+      "predict_ms_mean": 36.05084249866195,
+      "predict_ms_p95": 37.51361501053907,
+      "total_ms_mean": 38.52961599914124,
+      "throughput_sps": 25.9540608975259,
+      "model_size_mb": 6.297821998596191
+    },
+    {
+      "dataset": "FordA",
+      "method": "Welch48_Default_ET",
+      "n_stream": 200,
+      "extract_ms_mean": 2.4508985012653284,
+      "extract_ms_p95": 3.218094992917031,
+      "predict_ms_mean": 36.58937399915885,
+      "predict_ms_p95": 37.74232500582002,
+      "total_ms_mean": 39.04027250042418,
+      "throughput_sps": 25.61457530782181,
+      "model_size_mb": 15.961996078491211
+    },
+    {
+      "dataset": "FordA",
+      "method": "QUANT_ET",
+      "n_stream": 200,
+      "extract_ms_mean": 62.58057700149948,
+      "extract_ms_p95": 68.53098498540929,
+      "predict_ms_mean": 35.45533350057667,
+      "predict_ms_p95": 37.40826502616983,
+      "total_ms_mean": 98.03591050207615,
+      "throughput_sps": 10.200343882957283,
+      "model_size_mb": 6.021981239318848
+    },
+    {
+      "dataset": "FordA",
+      "method": "Catch22_ET",
+      "n_stream": 200,
+      "extract_ms_mean": 1.1686335018021055,
+      "extract_ms_p95": 1.5652949776267628,
+      "predict_ms_mean": 36.12619899708079,
+      "predict_ms_p95": 37.40551501105074,
+      "total_ms_mean": 37.2948324988829,
+      "throughput_sps": 26.813366168890912,
+      "model_size_mb": 36.148000717163086
+    },
+    {
+      "dataset": "FordA",
+      "method": "Catch22_Tuned_ET",
+      "n_stream": 200,
+      "extract_ms_mean": 1.1648500020965002,
+      "extract_ms_p95": 1.4755100331967685,
+      "predict_ms_mean": 36.29543649934931,
+      "predict_ms_p95": 37.66887500241864,
+      "total_ms_mean": 37.46028650144581,
+      "throughput_sps": 26.694937316120214,
+      "model_size_mb": 16.75057029724121
+    },
+    {
+      "dataset": "CWRU10",
+      "method": "Welch48_Tuned_ET",
+      "n_stream": 200,
+      "extract_ms_mean": 2.489282501337584,
+      "extract_ms_p95": 3.2634250441333275,
+      "predict_ms_mean": 35.90931199869374,
+      "predict_ms_p95": 37.18726502265781,
+      "total_ms_mean": 38.39859450003132,
+      "throughput_sps": 26.042619867224158,
+      "model_size_mb": 4.372610092163086
+    },
+    {
+      "dataset": "CWRU10",
+      "method": "Welch48_Default_ET",
+      "n_stream": 200,
+      "extract_ms_mean": 2.433785500761587,
+      "extract_ms_p95": 3.121715018642135,
+      "predict_ms_mean": 36.15202799963299,
+      "predict_ms_p95": 37.50225999392569,
+      "total_ms_mean": 38.58581350039458,
+      "throughput_sps": 25.916260648224352,
+      "model_size_mb": 16.34971332550049
+    },
+    {
+      "dataset": "CWRU10",
+      "method": "QUANT_ET",
+      "n_stream": 200,
+      "extract_ms_mean": 62.108221997041255,
+      "extract_ms_p95": 66.93219500011764,
+      "predict_ms_mean": 34.86705299874302,
+      "predict_ms_p95": 36.56045000825543,
+      "total_ms_mean": 96.97527499578428,
+      "throughput_sps": 10.311906824120603,
+      "model_size_mb": 4.483604431152344
+    },
+    {
+      "dataset": "CWRU10",
+      "method": "Catch22_ET",
+      "n_stream": 200,
+      "extract_ms_mean": 1.1775374982971698,
+      "extract_ms_p95": 1.5070699912030243,
+      "predict_ms_mean": 36.170543502958026,
+      "predict_ms_p95": 37.43608498189133,
+      "total_ms_mean": 37.348081001255196,
+      "throughput_sps": 26.77513738835449,
+      "model_size_mb": 46.50369071960449
+    },
+    {
+      "dataset": "CWRU10",
+      "method": "Catch22_Tuned_ET",
+      "n_stream": 200,
+      "extract_ms_mean": 1.1875849979696795,
+      "extract_ms_p95": 1.4561900228727607,
+      "predict_ms_mean": 36.14237400033744,
+      "predict_ms_p95": 37.37846498261206,
+      "total_ms_mean": 37.32995899830712,
+      "throughput_sps": 26.788135503854935,
+      "model_size_mb": 17.37502098083496
+    }
+  ]
+}

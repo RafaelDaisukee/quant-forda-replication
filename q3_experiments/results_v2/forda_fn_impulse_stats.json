@@ -1,0 +1,26 @@
+{
+  "Welch48_Default_ET": {
+    "fn_count": 74,
+    "tp_count": 2320,
+    "fn_kurt_mean": -0.1110362783074379,
+    "fn_kurt_std": 0.5723399519920349,
+    "tp_kurt_mean": -0.05248953029513359,
+    "tp_kurt_std": 0.6224989295005798,
+    "fn_crest_mean": 2.8420820236206055,
+    "fn_crest_std": 0.41102829575538635,
+    "tp_crest_mean": 2.867685556411743,
+    "tp_crest_std": 0.3835607171058655
+  },
+  "Welch48_Tuned_ET": {
+    "fn_count": 59,
+    "tp_count": 2335,
+    "fn_kurt_mean": 0.01218115258961916,
+    "fn_kurt_std": 0.7190573811531067,
+    "tp_kurt_mean": -0.05597905442118645,
+    "tp_kurt_std": 0.6183867454528809,
+    "fn_crest_mean": 2.8879902362823486,
+    "fn_crest_std": 0.44897186756134033,
+    "tp_crest_mean": 2.866361379623413,
+    "tp_crest_std": 0.3826967477798462
+  }
+}

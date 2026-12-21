@@ -406,4 +406,21 @@ Untuk memastikan seluruh angka dan hasil penelitian dapat diverifikasi secara in
 | **Dokumentasi** | Penataan Struktur & Dokumentasi README | Selesai |
 
 > [!NOTE]
-> Repository ini disusun sebagai dokumentasi penelitian akademik dan sarana reproduksi eksperimen. Hasil yang dilaporkan merupakan hasil eksperimen pada dataset FordA dan tidak dimaksudkan sebagai klaim keunggulan universal suatu metode klasifikasi.
+> Repository ini disusun sebagai dokumentasi penelitian akademik dan sarana reproduksi eksperimen. Hasil M1–M3 di atas merupakan baseline replikasi pada dataset FordA; ekstensi multi-dataset (`FordA`, `FordB`, `CWRU-10 LOLO`) terdokumentasi di bagian berikut.
+
+---
+
+## 13. Extended Multi-Dataset Benchmark (`q3_experiments/`)
+
+Untuk memperluas evaluasi dari FordA tunggal ke benchmark lintas domain dan lintas kondisi beban, direktori `q3_experiments/` memuat pipeline terpadu yang dijalankan pada satu runtime 2-thread CPU (`Windows 11`, `AMD Ryzen 7 8845HS`, Python `3.14.2`, NumPy `2.4.2`, SciPy `1.17.1`, scikit-learn `1.8.0`, PyTorch `2.10.0+cpu`, dan `pycatch22`):
+
+- **Dataset tambahan:**
+  - `FordB` (3.636 train / 810 test, total `N=4.446`, test split dengan noise dan pergeseran kondisi).
+  - `CWRU-10` (40 berkas `.mat` 12 kHz drive-end, 10 kelas, 100 jendela non-overlapping 500 sampel per file = `4.000` instansi). Manifest SHA-256 tersimpan di `data/cwru/manifest.json` (data biner `.mat`/`.npz` tidak di-commit ke Git).
+- **Metode yang dibandingkan (6 pipeline):** `QUANT_ET`, `Welch48_Default_ET (256, 0.1)`, `Welch48_Tuned_ET (128, 0.5)`, `Catch22_ET (0.1)`, `Catch22_Tuned_ET (0.5)`, dan `QUANT_Ridge`.
+- **Protokol evaluasi:** M2 official splits (`FordA`, `FordB`), 5-fold stratified CV (`FordA`, `FordB`, `CWRU-10`), serta Leave-One-Load-Out (LOLO) 4-fold group-CV pada `CWRU-10`. Uji statistik mencakup paired *t*-test dengan koreksi Holm-Bonferroni (5 pembanding per evaluasi), Nadeau-Bengio *t*-test, dan McNemar continuity-corrected.
+- **Skrip reproduksi:**
+  1. `python q3_experiments/download_cwru.py` — mengunduh & memverifikasi 40 arsip `.mat` CWRU terhadap SHA-256 lalu membuat `data/cwru/cwru_10class_500.npz` dan `manifest.json`.
+  2. `python q3_experiments/run_full_q2_suite.py` — menjalankan M2, 5-fold CV, LOLO, grid sensitivitas `2×3`, ablasi grup fitur, statistik impuls FN vs TP FordA, serta benchmark latensi batch/streaming (`results_v2/`).
+  3. `python q3_experiments/generate_q2_figures.py` — membuat 6 gambar 600 DPI standar IEEE (`fig1_cv_f1.png`–`fig6_cm_cwru_lolo.png`).
+  4. `python q3_experiments/build_q2_manuscript.py` & `python q3_experiments/build_q2_docx.py` — membangun naskah LaTeX (`main.tex` + ZIP Overleaf) dan `.docx` langsung dari CSV/JSON di `results_v2/`.
